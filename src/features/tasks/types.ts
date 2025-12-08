@@ -51,3 +51,12 @@ export type TaskIdentifier = {
   id: number
 }
 
+export type TaskActivity = {
+  id: number
+  user_id: number
+  task_id: number
+  message: string
+  created_at: string
+  updated_at: string
+}
+

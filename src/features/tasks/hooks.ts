@@ -5,6 +5,7 @@ import {
   createTask,
   deleteTask,
   fetchTask,
+  fetchTaskActivity,
   fetchTasks,
   fetchTasksByProject,
   updateTask,
@@ -19,6 +20,8 @@ export const taskKeys = {
   list: (filters?: { projectId?: number }) => [...taskKeys.lists(), filters] as const,
   details: () => [...taskKeys.all, 'detail'] as const,
   detail: (id: number) => [...taskKeys.details(), id] as const,
+  activities: () => [...taskKeys.all, 'activity'] as const,
+  activity: (id: number) => [...taskKeys.activities(), id] as const,
 }
 
 // Fetch all tasks
@@ -115,6 +118,15 @@ export const useAddTaskDependencyMutation = () => {
       queryClient.invalidateQueries({ queryKey: taskKeys.lists() })
       queryClient.invalidateQueries({ queryKey: taskKeys.detail(variables.taskId) })
     },
+  })
+}
+
+// Fetch task activity
+export const useTaskActivityQuery = (taskId: number, enabled: boolean = false) => {
+  return useQuery({
+    queryKey: taskKeys.activity(taskId),
+    queryFn: () => fetchTaskActivity(taskId),
+    enabled: !!taskId && enabled,
   })
 }
 

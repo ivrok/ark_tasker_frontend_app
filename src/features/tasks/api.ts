@@ -2,7 +2,7 @@ import { httpClient } from '../../api/httpClient'
 import type { ApiResponse } from '../../types/api'
 import { unwrapResponse } from '../../types/api'
 
-import type { Task, TaskDraft, TaskDependencyCreate, TaskIdentifier, TaskStatusUpdate, TaskUpdate } from './types'
+import type { Task, TaskActivity, TaskDraft, TaskDependencyCreate, TaskIdentifier, TaskStatusUpdate, TaskUpdate } from './types'
 
 // API response type (snake_case)
 type ApiTask = {
@@ -88,5 +88,10 @@ export const deleteTask = async (taskId: number): Promise<void> => {
 export const addTaskDependency = async (taskId: number, payload: TaskDependencyCreate): Promise<void> => {
   const { data } = await httpClient.post<ApiResponse<unknown>>(`/tasks/${taskId}/dependencies`, payload)
   unwrapResponse(data)
+}
+
+export const fetchTaskActivity = async (taskId: number): Promise<TaskActivity[]> => {
+  const { data } = await httpClient.get<ApiResponse<TaskActivity[]>>(`/tasks/${taskId}/activity`)
+  return unwrapResponse(data)
 }
 

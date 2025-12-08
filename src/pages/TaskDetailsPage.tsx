@@ -6,6 +6,7 @@ import { useTaskQuery, useTasksQuery, useUpdateTaskMutation, useUpdateTaskStatus
 import { useProjectsQuery, useProjectQuery } from '../features/projects/hooks'
 import { useUsersQuery } from '../features/users/hooks'
 import { CommentsSection } from '../features/comments/components'
+import { TaskActivityTab } from '../features/tasks/components'
 import {
   canManageTasks,
   canOnlyUpdateStatus,
@@ -364,6 +365,9 @@ const TaskDetailsPage = () => {
               )}
             </div>
           )}
+
+          {/* Activity Tab */}
+          <TaskActivityTab taskId={task.id} />
 
           {/* Comments Section */}
           <div className="border-t border-slate-800 pt-6">

@@ -643,6 +643,91 @@ Creates a new comment on a task.
 }
 ```
 
+## GET /tasks/{task_id}/activity
+
+Returns all activity logs for a specific task, showing the history of changes made to the task.
+
+- **Auth:** Required
+- **Project Scope:** Required
+- **URL Parameters:**
+  - `task_id` (integer, required) - The ID of the task
+
+### Success Response
+```json
+{
+  "success": true,
+  "payload": [
+    {
+      "id": 1,
+      "user_id": 1003,
+      "task_id": 123,
+      "message": "Task created",
+      "created_at": "2025-11-23 16:00:00",
+      "updated_at": "2025-11-23 16:00:00"
+    },
+    {
+      "id": 2,
+      "user_id": 1004,
+      "task_id": 123,
+      "message": "Status changed from 'todo' to 'in_progress'",
+      "created_at": "2025-11-23 17:30:00",
+      "updated_at": "2025-11-23 17:30:00"
+    },
+    {
+      "id": 3,
+      "user_id": 1003,
+      "task_id": 123,
+      "message": "Priority changed from 'medium' to 'high'",
+      "created_at": "2025-11-23 18:45:00",
+      "updated_at": "2025-11-23 18:45:00"
+    }
+  ],
+  "errors": []
+}
+```
+
+### Error Response (400)
+```json
+{
+  "success": false,
+  "payload": null,
+  "errors": [
+    {
+      "message": "Validation failed",
+      "details": {
+        "task_id": ["Invalid task ID"]
+      }
+    }
+  ]
+}
+```
+
+### Error Response (401/403)
+```json
+{
+  "success": false,
+  "payload": null,
+  "errors": [
+    {
+      "message": "Unauthorized or forbidden"
+    }
+  ]
+}
+```
+
+### Error Response (404)
+```json
+{
+  "success": false,
+  "payload": null,
+  "errors": [
+    {
+      "message": "Task not found"
+    }
+  ]
+}
+```
+
 ## Task Field Reference
 
 ### Priority Values
