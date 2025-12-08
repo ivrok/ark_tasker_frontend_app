@@ -1,0 +1,9 @@
+@layer components {
+  .atfa_alert {
+    @apply rounded-lg border px-4 py-3 text-sm;
+  }
+
+  .atfa_alert--error {
+    @apply border-red-500/20 bg-red-500/10 text-red-300;
+  }
+}

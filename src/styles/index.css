@@ -1,0 +1,12 @@
+@import './ui/buttons/atfa_btn.css';
+@import './ui/inputs/atfa_input.css';
+@import './ui/forms/atfa_label.css';
+@import './ui/forms/atfa_form-group.css';
+@import './ui/forms/atfa_form.css';
+@import './ui/atfa_alert.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UI Components */

@@ -22,7 +22,7 @@ export default tseslint.config(
         ...globals.node,
       },
       parserOptions: {
-        tsconfigRootDir: import.meta.dirname,
+        tsconfigRootDir: path.resolve(import.meta.dirname, '..'),
       },
     },
     plugins: {
