@@ -24,10 +24,11 @@ const ProjectsPage = () => {
   const { activeOrganisationId } = useAppSelector((state) => state.auth)
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | 'all'>('all')
+  const [showArchived, setShowArchived] = useState(false)
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
 
   const { data: projects = [], isLoading, error } = useProjectsQuery({
-    archived: false,
+    archived: showArchived,
     search: searchQuery,
   })
 
@@ -111,6 +112,8 @@ const ProjectsPage = () => {
         onSearchChange={setSearchQuery}
         statusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
+        showArchived={showArchived}
+        onShowArchivedChange={setShowArchived}
       />
 
       {isLoading ? (

@@ -27,7 +27,7 @@ const AppLayout = ({ children }: AppLayoutProps) => {
   const navItems = useMemo<NavItem[]>(() => {
     const items: NavItem[] = [
       { to: '/', label: 'Projects', exact: true },
-      { to: '/tasks', label: 'Tasks' },
+      { to: '/tasks', label: 'My Tasks' },
     ]
 
     // Show "Organisation" (singular) for organisation_admin

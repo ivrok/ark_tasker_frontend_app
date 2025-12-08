@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { useAppSelector } from '../../../store/hooks'
 import type { Project } from '../types'
@@ -32,6 +33,7 @@ const STATUS_LABELS: Record<string, string> = {
 }
 
 export const ProjectCard = ({ project, onUpdate, onDelete, isDeleting }: ProjectCardProps) => {
+  const navigate = useNavigate()
   const roles = useAppSelector((state) => state.auth.roles)
   const canEdit = roles.some((role) => ['organisation_admin', 'cloud_admin'].includes(role))
   
@@ -54,7 +56,10 @@ export const ProjectCard = ({ project, onUpdate, onDelete, isDeleting }: Project
       <article className="group rounded-xl border border-slate-800 bg-slate-900 p-6 transition-all hover:border-slate-700 hover:shadow-lg">
         <div className="flex items-start justify-between mb-3">
           <div className="flex-1">
-            <h3 className="text-lg font-semibold text-white group-hover:text-emerald-400 transition-colors">
+            <h3
+              onClick={() => navigate(`/projects/${project.id}`)}
+              className="text-lg font-semibold text-white group-hover:text-emerald-400 transition-colors cursor-pointer"
+            >
               {project.title}
             </h3>
             {project.description && (
@@ -93,10 +98,10 @@ export const ProjectCard = ({ project, onUpdate, onDelete, isDeleting }: Project
           )}
           <button
             type="button"
-            onClick={() => setIsTasksModalOpen(true)}
+            onClick={() => navigate(`/projects/${project.id}`)}
             className="flex-1 rounded-md border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-700"
           >
-            Show tasks
+            View Project
           </button>
         </div>
       </article>

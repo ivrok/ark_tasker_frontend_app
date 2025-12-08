@@ -4,7 +4,8 @@ import { Navigate, useRoutes } from 'react-router-dom'
 import ProtectedRoute from './ProtectedRoute'
 
 const ProjectsPage = lazy(() => import('../pages/ProjectsPage'))
-const TasksPage = lazy(() => import('../pages/TasksPage'))
+const ProjectDetailPage = lazy(() => import('../pages/ProjectDetailPage'))
+const MyTasksPage = lazy(() => import('../pages/MyTasksPage'))
 const TaskDetailsPage = lazy(() => import('../pages/TaskDetailsPage'))
 const OrganisationsPage = lazy(() => import('../pages/OrganisationsPage'))
 const OrganisationPage = lazy(() => import('../pages/OrganisationPage'))
@@ -22,7 +23,8 @@ const AppRoutes = () => {
       children: [
         { index: true, element: <ProjectsPage /> },
         { path: 'projects', element: <ProjectsPage /> },
-        { path: 'tasks', element: <TasksPage /> },
+        { path: 'projects/:id', element: <ProjectDetailPage /> },
+        { path: 'tasks', element: <MyTasksPage /> },
         { path: 'tasks/:id', element: <TaskDetailsPage /> },
         { path: 'organisation', element: <OrganisationPage /> },
         { path: 'organisations', element: <OrganisationsPage /> },
