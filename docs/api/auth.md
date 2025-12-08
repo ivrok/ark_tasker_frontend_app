@@ -17,7 +17,14 @@
 {
   "success": true,
   "payload": {
-    "id": 123
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEwMDAsImVtYWlsIjoiY2xvdWRfYWRtaW5AZXhhbXBsZS5jb20iLCJvcmdfaWQiOm51bGwsInJvbGUiOm51bGwsImlhdCI6MTc2MzA5MTE4NSwiZXhwIjoxNzYzNjk1OTg1fQ.oz0Qus-pgjubcfdf0HSNPo6cpuYBRgxwvx1np7wBy8U",
+    "organisations": [
+      {
+        "org_id": 1,
+        "org_name": "Acme Agency",
+        "role": "cloud_admin"
+      }
+    ]
   },
   "errors": []
 }
@@ -40,7 +47,7 @@
 ### Request Body
 ```json
 {
-  "organisation_id": 1
+  "org_id": 1
 }
 ```
 ### Success Response
@@ -48,7 +55,7 @@
 {
   "success": true,
   "payload": {
-    "id": 123
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEwMDAsImVtYWlsIjoiY2xvdWRfYWRtaW5AZXhhbXBsZS5jb20iLCJvcmdfaWQiOm51bGwsInJvbGUiOm51bGwsImlhdCI6MTc2MzA5MTE4NSwiZXhwIjoxNzYzNjk1OTg1fQ.oz0Qus-pgjubcfdf0HSNPo6cpuYBRgxwvx1np7wBy8U"
   },
   "errors": []
 }
