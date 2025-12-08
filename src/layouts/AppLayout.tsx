@@ -6,6 +6,7 @@ import { useAppSelector } from '../store/hooks'
 import LogoutButton from '../components/LogoutButton'
 import OrganisationSwitcher from '../components/OrganisationSwitcher'
 import ProfileModal from '../components/ProfileModal'
+import { NotificationsBell } from '../features/notifications/components'
 
 type AppLayoutProps = {
   children: ReactNode
@@ -70,6 +71,7 @@ const AppLayout = ({ children }: AppLayoutProps) => {
                 </NavLink>
               ))}
             </nav>
+            <NotificationsBell />
             <OrganisationSwitcher />
             <button
               type="button"
