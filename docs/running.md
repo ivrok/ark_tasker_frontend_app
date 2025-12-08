@@ -7,6 +7,10 @@
   - `VITE_TASKER_API_URL` (e.g., `http://api.ark-tasker.local:8080`)
 - Host entries for local domains if using custom hosts (e.g., `web.ark-tasker.local`, `api.ark-tasker.local`)
 
+> **Recommendation:** To avoid conflicts, use the following addresses:
+> - API address: `http://api.ark-tasker.local:8080`
+> - Web application: `http://web.ark-tasker.local:5174`
+
 ## Install dependencies
 ```
 npm install

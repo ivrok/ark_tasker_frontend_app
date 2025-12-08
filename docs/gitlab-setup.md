@@ -34,6 +34,10 @@ git push -u gitlab main
 
 ### Required Variables
 
+> **Recommendation:** To avoid conflicts, use the following addresses:
+> - API address: `http://api.ark-tasker.local:8080`
+> - Web application: `http://web.ark-tasker.local:5174`
+
 | Variable Name | Value | Protected | Masked | Environment Scope |
 |--------------|-------|-----------|--------|-------------------|
 | `VITE_TASKER_WEB_APP_URL` | `http://web.ark-tasker.local:5174` | No | No | All |
