@@ -11,3 +11,6 @@ Key flows:
 
 ## Running the project
 See `docs/running.md` for setup, environment variables, and commands.
+
+## CI/CD Setup
+See `docs/gitlab-setup.md` for GitLab CI/CD configuration and deployment setup.

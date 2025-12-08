@@ -1,0 +1,116 @@
+stages:
+  - lint
+  - build
+  - deploy
+
+variables:
+  NODE_VERSION: "20"
+  CI: "true"
+
+# Cache node_modules to speed up builds
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+
+# Lint stage
+lint:
+  stage: lint
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm ci
+  script:
+    - npm run lint
+  only:
+    - merge_requests
+    - main
+    - develop
+  tags:
+    - docker
+
+# Type check stage
+typecheck:
+  stage: lint
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm ci
+  script:
+    - npm run build -- --mode development || true
+    - npx tsc --noEmit -p src/tsconfig.json
+  only:
+    - merge_requests
+    - main
+    - develop
+  tags:
+    - docker
+
+# Build stage
+build:
+  stage: build
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm ci
+  script:
+    - |
+      # Set build-time environment variables
+      export VITE_TASKER_WEB_APP_URL=${VITE_TASKER_WEB_APP_URL:-http://localhost:5174}
+      export VITE_TASKER_API_URL=${VITE_TASKER_API_URL:-http://localhost:8080}
+      npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - tags
+  tags:
+    - docker
+
+# Deploy to staging (example - adjust based on your deployment needs)
+deploy:staging:
+  stage: deploy
+  image: node:${NODE_VERSION}
+  dependencies:
+    - build
+  script:
+    - echo "Deploying to staging environment..."
+    # Add your deployment commands here
+    # Examples:
+    # - scp -r dist/* user@staging-server:/var/www/html/
+    # - rsync -avz dist/ user@staging-server:/var/www/html/
+    # - kubectl apply -f k8s/staging/
+  environment:
+    name: staging
+    url: https://staging.example.com
+  only:
+    - develop
+  when: manual
+  tags:
+    - docker
+
+# Deploy to production (example - adjust based on your deployment needs)
+deploy:production:
+  stage: deploy
+  image: node:${NODE_VERSION}
+  dependencies:
+    - build
+  script:
+    - echo "Deploying to production environment..."
+    # Add your deployment commands here
+    # Examples:
+    # - scp -r dist/* user@production-server:/var/www/html/
+    # - rsync -avz dist/ user@production-server:/var/www/html/
+    # - kubectl apply -f k8s/production/
+  environment:
+    name: production
+    url: https://production.example.com
+  only:
+    - main
+    - tags
+  when: manual
+  tags:
+    - docker
+
